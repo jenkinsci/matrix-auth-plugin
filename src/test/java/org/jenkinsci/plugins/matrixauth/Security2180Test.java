@@ -2,6 +2,7 @@ package org.jenkinsci.plugins.matrixauth;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.matchesRegex;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,7 +42,9 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 @WithJenkins
 class Security2180Test {
 
-    private static final String BUILD_CONTENT = "Started by user";
+    // Jenkins 2.593 removes an incorrectly generated hyperlink to null in the "Started by user" message
+    // TODO Simplify to "Started by anonymous user" when plugin requires 2.593 or newer
+    private static final String BUILD_CONTENT = "(?s).*Started by (user <a.*>anonymous</a>|anonymous user).*";
     private static final String JOB_CONTENT = "Full project name: folder/job";
     private static final Map<Permission, Set<String>> ANONYMOUS_CAN_ITEM_READ =
             Collections.singletonMap(Item.READ, Collections.singleton("anonymous"));
@@ -261,7 +264,7 @@ class Security2180Test {
         final JenkinsRule.WebClient webClient = j.createWebClient().withThrowExceptionOnFailingStatusCode(false);
         final HtmlPage htmlPage = webClient.goTo("computer/(master)/executors/" + number + "/currentExecutable/");
         final String contentAsString = htmlPage.getWebResponse().getContentAsString();
-        assertThat(contentAsString, not(containsString(BUILD_CONTENT))); // Fails while unfixed
+        assertThat(contentAsString, not(matchesRegex(BUILD_CONTENT))); // Fails while unfixed
     }
 
     @Test
@@ -487,7 +490,7 @@ class Security2180Test {
                 final HtmlPage htmlPage =
                         webClient.goTo("computer/(master)/executors/" + number + "/currentExecutable/");
                 final String contentAsString = htmlPage.getWebResponse().getContentAsString();
-                assertThat(contentAsString, containsString(BUILD_CONTENT)); // Fails while unfixed
+                assertThat(contentAsString, matchesRegex(BUILD_CONTENT)); // Fails while unfixed
 
                 final Page page = webClient.goTo("computer/(master)/api/xml?depth=1", "application/xml");
                 final String xml = page.getWebResponse().getContentAsString();
