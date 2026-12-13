@@ -41,7 +41,7 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 @WithJenkins
 class Security2180Test {
 
-    private static final String BUILD_CONTENT = "Started by user";
+    private static final String BUILD_CONTENT = "Started by";
     private static final String JOB_CONTENT = "Full project name: folder/job";
     private static final Map<Permission, Set<String>> ANONYMOUS_CAN_ITEM_READ =
             Collections.singletonMap(Item.READ, Collections.singleton("anonymous"));
