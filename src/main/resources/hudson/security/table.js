@@ -388,7 +388,10 @@ Behaviour.specify(".matrix-auth-add-button", "MatrixAuthCards", 0, function (e) 
 
     // Find the template element associated with this container
     const templateEl = matrixAuthFindTemplate("template[data-strategy-id]:not(.mas-principal-search-template)", container);
-    const searchTemplate = e.hasAttribute("data-search-url")
+    // Use the text prompt if the search element is still loading, or failed to load
+    const searchAvailable =
+      e.hasAttribute("data-search-url") && window.customElements && customElements.get("auth-commons-principal-search");
+    const searchTemplate = searchAvailable
       ? matrixAuthFindTemplate("template.mas-principal-search-template", container)
       : null;
 
