@@ -328,7 +328,8 @@ function matrixAuthFindTemplate(selector, container) {
 function matrixAuthPickPrincipals(button, container, searchTemplate, type) {
   const form = document.createElement("form");
   form.appendChild(searchTemplate.content.firstElementChild.cloneNode(true));
-  form.querySelector(".jenkins-form-label").textContent = button.getAttribute("data-message-search-prompt");
+  const label = form.querySelector(".jenkins-form-label");
+  label.textContent = button.getAttribute("data-message-search-prompt");
   const search = form.querySelector("auth-commons-principal-search");
   search.setAttribute("type", type);
   search.setAttribute("placeholder", button.getAttribute("data-message-placeholder") || "");
@@ -346,6 +347,10 @@ function matrixAuthPickPrincipals(button, container, searchTemplate, type) {
   const result = dialog.form(form, options);
   const dialogEl = form.closest("dialog");
   const ok = dialogEl ? dialogEl.querySelector("[data-id=ok]") : null;
+
+  // The inner input only exists once the element is in the document
+  search.input.id = container.id + "-principal-search-input";
+  label.htmlFor = search.input.id;
 
   // Users and groups already listed can't be added again
   search.exclude = function (principal) {
@@ -490,7 +495,7 @@ Behaviour.specify(".mas-card .mas-card__action.migrate", "MatrixAuthCards", 0, f
     const newName = "[" + newType + ":" + sid + "]";
 
     // Check if a card with this name already exists
-    const existingCard = cardsContainer.querySelector(".mas-card[name='" + newName + "']");
+    const existingCard = cardsContainer.querySelector(".mas-card[name='" + CSS.escape(newName) + "']");
 
     if (existingCard && existingCard !== card) {
       // Merge permissions into existing card

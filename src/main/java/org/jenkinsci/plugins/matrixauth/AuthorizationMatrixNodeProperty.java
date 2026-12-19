@@ -196,7 +196,7 @@ public class AuthorizationMatrixNodeProperty extends NodeProperty<Node>
                 @QueryParameter String q,
                 @QueryParameter String type,
                 @QueryParameter Integer limit) {
-            return doSearchPrincipals_(q, type, limit, computer, Computer.CONFIGURE);
+            return searchPrincipals(q, type, limit, computer, Computer.CONFIGURE);
         }
     }
 

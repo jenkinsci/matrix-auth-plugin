@@ -189,7 +189,7 @@ public class AuthorizationMatrixProperty extends AbstractFolderProperty<Abstract
                 @QueryParameter String q,
                 @QueryParameter String type,
                 @QueryParameter Integer limit) {
-            return doSearchPrincipals_(q, type, limit, folder, Item.CONFIGURE);
+            return searchPrincipals(q, type, limit, folder, Item.CONFIGURE);
         }
     }
 

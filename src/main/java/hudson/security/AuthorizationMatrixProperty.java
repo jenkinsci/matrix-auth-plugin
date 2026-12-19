@@ -227,7 +227,7 @@ public class AuthorizationMatrixProperty extends JobProperty<Job<?, ?>>
                 @QueryParameter String q,
                 @QueryParameter String type,
                 @QueryParameter Integer limit) {
-            return doSearchPrincipals_(q, type, limit, project, Item.CONFIGURE);
+            return searchPrincipals(q, type, limit, project, Item.CONFIGURE);
         }
     }
 

@@ -286,7 +286,7 @@ THE SOFTWARE.
       <st:adjunct includes="io.jenkins.plugins.authcommons.principal-search"/>
       <template class="mas-principal-search-template" data-strategy-id="${strategyid}">
         <div class="jenkins-form-item">
-          <div class="jenkins-form-label" />
+          <label class="jenkins-form-label" />
           <ac:principalSearch searchUrl="${principalSearchUrl}" name="name" multiple="true" />
         </div>
       </template>

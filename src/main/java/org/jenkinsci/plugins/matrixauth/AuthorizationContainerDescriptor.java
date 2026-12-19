@@ -149,9 +149,9 @@ public interface AuthorizationContainerDescriptor {
      * @param subject the object whose permissions are being configured, or {@code null} to require {@link Jenkins#ADMINISTER}
      * @param permission the permission required on {@code subject} to configure its permissions
      */
-    // Not used directly by Stapler due to the trailing _
+    // Must not be named do*, Stapler would route requests to it as it returns an HttpResponse
     @Restricted(NoExternalUse.class)
-    default HttpResponse doSearchPrincipals_(
+    default HttpResponse searchPrincipals(
             @CheckForNull String query,
             @CheckForNull String type,
             @CheckForNull Integer limit,

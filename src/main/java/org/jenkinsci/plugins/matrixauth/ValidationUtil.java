@@ -267,7 +267,7 @@ class ValidationUtil {
         String escapedSid = Functions.escape(sid);
         String label = type == PrincipalType.GROUP ? "Group " : "User ";
         String displayName = principal.displayName();
-        if (displayName == null || displayName.equals(sid)) {
+        if (displayName.equals(sid)) {
             return FormValidation.respond(
                     FormValidation.Kind.OK,
                     formatUserGroupValidationResponse(

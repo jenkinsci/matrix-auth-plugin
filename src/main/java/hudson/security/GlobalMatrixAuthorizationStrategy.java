@@ -232,7 +232,7 @@ public class GlobalMatrixAuthorizationStrategy extends AuthorizationStrategy
         @Restricted(NoExternalUse.class)
         public HttpResponse doSearchPrincipals(
                 @QueryParameter String q, @QueryParameter String type, @QueryParameter Integer limit) {
-            return doSearchPrincipals_(q, type, limit, Jenkins.get(), Jenkins.ADMINISTER);
+            return searchPrincipals(q, type, limit, Jenkins.get(), Jenkins.ADMINISTER);
         }
     }
 
