@@ -356,13 +356,22 @@ function matrixAuthPickPrincipals(button, container, searchTemplate, type) {
   search.exclude = function (principal) {
     return matrixAuthHasEntry(container, principal.type, principal.sid);
   };
+  // Text that was typed but not chosen yet would be lost
   function updateOk() {
     if (ok) {
-      ok.disabled = search.selectedPrincipals.length === 0;
+      ok.disabled = search.selectedPrincipals.length === 0 || search.pendingText !== "";
     }
   }
   search.addEventListener("change", updateOk);
+  search.addEventListener("input", updateOk);
   updateOk();
+
+  // The dialog confirms on Enter, which would prevent removing a chosen principal with the keyboard
+  search.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && ev.target.closest("button")) {
+      ev.stopPropagation();
+    }
+  });
 
   // Pressing Enter would otherwise submit the form natively and navigate away
   form.addEventListener("submit", function (ev) {
