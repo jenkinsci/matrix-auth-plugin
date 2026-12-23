@@ -19,6 +19,7 @@ import hudson.security.ACL;
 import hudson.security.AuthorizationMatrixProperty;
 import hudson.security.Permission;
 import hudson.security.ProjectMatrixAuthorizationStrategy;
+import hudson.util.VersionNumber;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -467,9 +468,13 @@ class Security2180Test {
             final JenkinsRule.WebClient webClient = j.createWebClient().withThrowExceptionOnFailingStatusCode(false);
 
             { // queue related assertions
+                VersionNumber currentVersion = Jenkins.getVersion();
+                VersionNumber targetVersion = new VersionNumber("2.596");
+                String expectedContent =
+                        currentVersion.isNewerThanOrEqualTo(targetVersion) ? "folder » job" : JOB_CONTENT;
                 final HtmlPage htmlPage = webClient.goTo("queue/items/0/task/");
                 final String contentAsString = htmlPage.getWebResponse().getContentAsString();
-                assertThat(contentAsString, containsString(JOB_CONTENT)); // Fails while unfixed
+                assertThat(contentAsString, containsString(expectedContent)); // Fails while unfixed
 
                 final Page page = webClient.goTo("queue/api/xml/", "application/xml");
                 final String xml = page.getWebResponse().getContentAsString();
